@@ -1,79 +1,34 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>あなたがビーバーだったら？</title>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>今日のあなたはどんなビーバー？</title>
 <style>
-:root{--bg:#f6f1e8;--card:#fffdf8;--ink:#3d342c;--muted:#7b7065;--accent:#7b5b3e;--line:#e7ddd0}
-*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif}
-main{max-width:720px;margin:auto;padding:24px 18px 48px}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 8px 28px #5b46320d}
-h1{font-size:30px;margin:0 0 12px;letter-spacing:.02em} h2{font-size:22px;margin:0 0 18px}
-p{line-height:1.8}.sub{color:var(--muted);font-size:14px}
-button{width:100%;border:0;border-radius:15px;padding:16px 18px;margin-top:12px;background:#eee3d4;color:var(--ink);font-size:16px;text-align:left;cursor:pointer}
-button:hover{filter:brightness(.98)} .primary{background:var(--accent);color:white;text-align:center;font-weight:700}
-.progress{height:7px;background:#e9dfd3;border-radius:99px;overflow:hidden;margin:18px 0 26px}.bar{height:100%;background:var(--accent);width:0;transition:.25s}
-.choice{display:block}.choice.selected{outline:3px solid #c5a987}
-.hidden{display:none}.result-title{text-align:center}.result-title .emoji{font-size:54px}.result-title h2{font-size:27px}
-.row{margin:16px 0}.label{display:flex;justify-content:space-between;font-weight:700;font-size:14px}.track{height:13px;background:#eee7df;border-radius:99px;overflow:hidden;margin-top:7px}.fill{height:100%;background:var(--accent);border-radius:99px}
-.note{background:#f1e8dc;border-radius:15px;padding:15px;margin-top:20px;font-size:14px}
-.small{font-size:12px;color:var(--muted)}
-</style>
-</head>
-<body>
-<main>
-<section id="start" class="card">
-<div style="font-size:54px">🦫</div>
-<h1>あなたがビーバーだったら？</h1>
-<p>15問の4択に答えると、あなたの中にどんな「ビーバーらしさ」があるのか、6つの傾向で見てみます。</p>
-<p class="sub">正解・不正解はありません。直感で近いものを選んでください。</p>
-<button class="primary" onclick="start()">診断を始める</button>
-</section>
-
-<section id="quiz" class="card hidden">
-<div class="sub" id="counter"></div><div class="progress"><div class="bar" id="bar"></div></div>
-<h2 id="question"></h2><div id="choices"></div>
-</section>
-
-<section id="result" class="card hidden">
-<div class="result-title"><div class="emoji">🦫</div><h2>あなたのビーバー傾向</h2></div>
-<div id="bars"></div><div id="summary" class="note"></div>
-<p class="small">この診断は心理学・行動科学の考え方を参考にした娯楽向けのオリジナル診断です。医学的・臨床的な診断ではありません。</p>
-<button class="primary" onclick="location.reload()">もう一度やる</button>
-</section>
-</main>
-<script>
-const questions = [{"id": "Q01", "q": "予定のない休日、気づいたら何をしている？", "choices": ["好きなことを作ったり、手を動かしたりしている", "気になっていたことを調べている", "散歩などをしながら、周囲をぼんやり眺めている", "家で自分の好きなことを、自分のペースでしている"]}, {"id": "Q02", "q": "初めて行く場所で、一番楽しみなのは？", "choices": ["その場所ならではのものを実際に体験する", "その場所の歴史や特徴を知る", "そこにいる人や動物、景色を眺める", "自分が落ち着ける場所を見つける"]}, {"id": "Q03", "q": "新しい趣味を見つけたら？", "choices": ["まず実際にやってみる", "関連する情報をどんどん調べる", "上手な人や作品をじっくり観察する", "無理なく自分のペースで続けられるか考える"]}, {"id": "Q04", "q": "何かを作るとき、一番気になるのは？", "choices": ["自分なりの工夫を入れられるか", "効率や仕組みを理解できるか", "細部がどう見えるか、どう動くか", "自分が心地よく作業できる環境か"]}, {"id": "Q05", "q": "動物を見ていて面白いのは？", "choices": ["自分も同じことをやってみたくなる", "なぜその行動をするのか知りたくなる", "仕草や行動の変化をずっと見ていたくなる", "静かに眺めていられる時間そのものが好き"]}, {"id": "Q06", "q": "旅行ではどんな過ごし方が好き？", "choices": ["予定外の場所にも行ってみる", "行く前にその土地について調べる", "現地の雰囲気や人の様子を眺める", "無理に予定を詰めず、ゆったり過ごす"]}, {"id": "Q07", "q": "面白いものを見つけたとき、まずしたくなるのは？", "choices": ["自分で触ったり試したりする", "それについて検索してみる", "しばらく眺めて特徴を見つける", "自分の好きな場所でゆっくり楽しむ"]}, {"id": "Q08", "q": "誰かから「これ面白いよ」と教えてもらったら？", "choices": ["一緒にやってみたい", "どういうものなのか詳しく知りたい", "その人がどこを面白いと思ったのか気になる", "興味は持つが、自分のペースで試したい"]}, {"id": "Q09", "q": "理想のビーバーの巣に一番ほしいものは？", "choices": ["道具が揃った小さな工房", "本や資料が揃った研究室", "外をじっくり眺められる観察窓", "誰にも邪魔されない快適な個室"]}, {"id": "Q10", "q": "何かを極めるとしたら、どんな感覚が嬉しい？", "choices": ["昨日できなかったことができるようになる", "知らなかった仕組みが分かる", "今まで気づかなかった違いが見える", "自分なりのやり方が確立する"]}, {"id": "Q11", "q": "初対面の人がたくさんいる場では？", "choices": ["面白そうなら積極的に参加してみる", "その場がどういう雰囲気なのか観察する", "興味のある話題があれば話してみる", "無理に輪に入らず、自分が落ち着ける距離を保つ"]}, {"id": "Q12", "q": "気になることを見つけたとき、どこまで知りたくなる？", "choices": ["実際に試して分かれば十分", "関連することまで徹底的に調べたい", "実物を見たり、変化を観察したりしたい", "自分に必要な範囲で、自分のペースで知りたい"]}, {"id": "Q13", "q": "休日に新しい場所へ誘われたら？", "choices": ["面白そうなら行ってみる", "どんな場所なのか先に調べる", "現地で何を見るかを考える", "疲れそうなら断って家で過ごす"]}, {"id": "Q14", "q": "誰かと趣味を楽しむなら？", "choices": ["一緒に何かを作ったり挑戦したりしたい", "好きなテーマについて語り合いたい", "同じものを見ながら感想を共有したい", "一緒にいても、それぞれ自由に過ごしたい"]}, {"id": "Q15", "q": "あなたが一番「時間を忘れやすい」のは？", "choices": ["作業や創作に没頭しているとき", "調べものや考察をしているとき", "好きなものをじっくり眺めているとき", "自分の好きな空間でくつろいでいるとき"]}];
-const scoreMap = {"Q01": [[["T1", 3.0], ["T4", 1.0]], [["T2", 3.0], ["T3", 1.0]], [["T3", 3.0], ["T5", 1.0]], [["T4", 3.0], ["T1", 1.0]]], "Q02": [[["T5", 3.0], ["T3", 1.0]], [["T2", 3.0], ["T5", 1.0]], [["T3", 3.0], ["T6", 1.0]], [["T4", 3.0], ["T3", 1.0]]], "Q03": [[["T5", 3.0], ["T1", 1.0]], [["T2", 3.0], ["T3", 1.0]], [["T3", 3.0], ["T1", 1.0]], [["T4", 3.0], ["T1", 1.0]]], "Q04": [[["T1", 3.0], ["T5", 1.0]], [["T2", 3.0], ["T1", 1.0]], [["T3", 3.0], ["T1", 1.0]], [["T4", 3.0], ["T1", 1.0]]], "Q05": [[["T5", 3.0], ["T3", 1.0]], [["T2", 3.0], ["T3", 1.0]], [["T3", 3.0], ["T2", 1.0]], [["T4", 3.0], ["T3", 1.0]]], "Q06": [[["T5", 3.0], ["T3", 1.0]], [["T2", 3.0], ["T5", 1.0]], [["T3", 3.0], ["T6", 1.0]], [["T4", 3.0], ["T5", 1.0]]], "Q07": [[["T5", 3.0], ["T1", 1.0]], [["T2", 3.0], ["T3", 1.0]], [["T3", 3.0], ["T2", 1.0]], [["T4", 3.0], ["T1", 1.0]]], "Q08": [[["T6", 3.0], ["T5", 1.0]], [["T2", 3.0], ["T6", 1.0]], [["T3", 3.0], ["T6", 1.0]], [["T4", 3.0], ["T6", 1.0]]], "Q09": [[["T1", 3.0], ["T4", 1.0]], [["T2", 3.0], ["T4", 1.0]], [["T3", 3.0], ["T4", 1.0]], [["T4", 3.0], ["T1", 1.0]]], "Q10": [[["T1", 3.0], ["T2", 1.0]], [["T2", 3.0], ["T1", 1.0]], [["T3", 3.0], ["T2", 1.0]], [["T4", 3.0], ["T1", 1.0]]], "Q11": [[["T5", 3.0], ["T6", 1.0]], [["T3", 3.0], ["T2", 1.0]], [["T6", 3.0], ["T2", 1.0]], [["T4", 3.0], ["T3", 1.0]]], "Q12": [[["T1", 3.0], ["T5", 1.0]], [["T2", 3.0], ["T3", 1.0]], [["T3", 3.0], ["T2", 1.0]], [["T4", 3.0], ["T2", 1.0]]], "Q13": [[["T5", 3.0], ["T6", 1.0]], [["T2", 3.0], ["T5", 1.0]], [["T3", 3.0], ["T5", 1.0]], [["T4", 3.0], ["T5", 1.0]]], "Q14": [[["T6", 3.0], ["T1", 1.0]], [["T6", 3.0], ["T2", 1.0]], [["T6", 3.0], ["T3", 1.0]], [["T4", 3.0], ["T6", 1.0]]], "Q15": [[["T1", 3.0], ["T4", 1.0]], [["T2", 3.0], ["T1", 1.0]], [["T3", 3.0], ["T4", 1.0]], [["T4", 3.0], ["T1", 1.0]]]};
-const types = {"T1": {"name": "🪵 巣作り職人", "concept": "創造・熟達・改善", "desc": "自分の手で作る、工夫する、完成度を高める", "diff": "巣ごもりは環境、職人は対象を作り込む"}, "T2": {"name": "🔬 研究ビーバー", "concept": "知的好奇心・分析・理解", "desc": "仕組みや背景を知り、深く理解する", "diff": "観察は見ること、研究は理解すること"}, "T3": {"name": "🌿 観察ビーバー", "concept": "注意・感受性・観察", "desc": "対象をじっくり見て、細かな変化や特徴に気づく", "diff": "研究は理解、観察は見ること自体が楽しい"}, "T4": {"name": "🏠 巣ごもりビーバー", "concept": "自律・低刺激・自分のペース", "desc": "安心できる環境で、自分のペースを保つ", "diff": "職人は作ること、巣ごもりは心地よさが中心"}, "T5": {"name": "🧭 冒険ビーバー", "concept": "探索・新奇性・体験", "desc": "未知の場所や経験を実際に試してみる", "diff": "研究は知ること、冒険は体験することが先"}, "T6": {"name": "👥 なかよしビーバー", "concept": "所属・共有・社会的動機", "desc": "誰かと楽しさや経験を共有する", "diff": "冒険は新しい体験、なかよしは共有が中心"}};
-let idx=0, answers=[];
-function start(){document.getElementById('start').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');showQuestion();}
-function showQuestion(){
- const q=questions[idx];
- document.getElementById('counter').textContent=`${idx+1} / ${questions.length}`;
- document.getElementById('bar').style.width=`${(idx/questions.length)*100}%`;
- document.getElementById('question').textContent=q.q;
- const box=document.getElementById('choices'); box.innerHTML='';
- q.choices.forEach((text,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=`${String.fromCharCode(65+i)}. ${text}`;b.onclick=()=>answer(i);box.appendChild(b);});
+body{margin:0;background:#f5efe6;color:#3d342c;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif}
+main{max-width:720px;margin:auto;padding:24px 16px 50px}.card{background:#fffdf9;border:1px solid #e7ddd0;border-radius:24px;padding:26px;box-shadow:0 8px 28px #4a32120d}
+h1{font-size:29px}h2{font-size:21px;line-height:1.55}p{line-height:1.8}button{width:100%;padding:15px;border:0;border-radius:15px;background:#eee5da;color:#3d342c;font-size:16px;text-align:left;margin:7px 0;line-height:1.55;cursor:pointer}.primary{background:#765438;color:white;text-align:center;font-weight:bold}.share{background:#111;color:white;text-align:center}.muted{color:#817568;font-size:14px}.progress{height:7px;background:#e8ded2;border-radius:9px;margin:10px 0 24px}.bar{height:100%;background:#765438;width:0}.type{margin:17px 0}.lab{display:flex;justify-content:space-between;font-size:14px;font-weight:bold}.track{height:12px;background:#eee7df;border-radius:9px;overflow:hidden;margin-top:6px}.fill{height:100%;background:#765438}.desc{background:#f3eadf;padding:15px;border-radius:15px;line-height:1.75;margin-top:20px}.hidden{display:none}.big{font-size:52px;text-align:center}
+</style></head><body><main>
+<section id="start" class="card"><div class="big">🦫</div><h1>今日のあなたはどんなビーバー？</h1><p>10問、直感で答えてみてください。</p><p>性格を決めつける診断ではありません。その日の気分や「今ならどうする？」から、今日のあなたに近いビーバーを見つけます。</p><p class="muted">何度やってもOK。日によって結果が変わるのも、この診断の楽しみです。</p><button class="primary" onclick="startQuiz()">診断する</button></section>
+<section id="quiz" class="card hidden"><div class="muted" id="counter"></div><div class="progress"><div id="bar" class="bar"></div></div><h2 id="question"></h2><div id="choices"></div></section>
+<section id="result" class="card hidden"><div class="big">🦫</div><h2 style="text-align:center">今日のあなたは、こんなビーバー</h2><div id="bars"></div><div id="desc" class="desc"></div><button class="share" onclick="shareX()">𝕏 Xでシェアする</button><button onclick="copyResult()">📋 結果をコピーする</button><button class="primary" onclick="location.reload()">もう一度やる</button><p class="muted">Xが開かない場合は「結果をコピーする」を使ってください。</p><p class="muted">※ビーバーの実際の行動・生態をモチーフにした娯楽向け診断です。心理・医学的な診断ではありません。</p></section>
+</main><script>
+const qs=[{"q": "突然、今日は予定がなくなりました。今なら何をしたい？", "choices": ["家の気になるところを片付けたり直したりする", "気になっていたものを実際に触ったり試したりする", "家で好きなことをしながらゆっくり過ごす", "誰かに連絡して一緒に何かしたい"], "scores": [["builder", 3], ["gnaw", 3], ["lodge", 3], ["social", 3]]}, {"q": "店やネットで「ちょっと気になるもの」を見つけました。", "choices": ["とりあえず使ってみたい", "どんなものか詳しく調べて考えたい", "いつか使いそうなので、とっておきたい", "誰かにも見せて感想を聞きたい"], "scores": [["gnaw", 3], ["observe", 3], ["cache", 3], ["social", 3]]}, {"q": "部屋に少し使いにくいところがあります。", "choices": ["すぐ配置や収納を変えたくなる", "原因やもっと良い方法を調べたい", "今すぐ困らないならそのままにする", "家族や同居人も使いやすい方法を考える"], "scores": [["builder", 3], ["observe", 3], ["lodge", 3], ["social", 3]]}, {"q": "知らない場所に来ました。まず気になるのは？", "choices": ["普段と違うものを実際に体験したい", "周囲をじっくり見て場所を把握したい", "落ち着いて過ごせそうな場所を探したい", "面白そうなものを誰かと一緒に見つけたい"], "scores": [["explore", 3], ["observe", 3], ["lodge", 3], ["social", 3]]}, {"q": "お気に入りの道具を久しぶりに使います。", "choices": ["そのまま使ってみる", "使う前に状態をチェックして整える", "予備や交換部品も確認しておく", "誰かにおすすめしたくなる"], "scores": [["gnaw", 3], ["groom", 3], ["cache", 3], ["social", 3]]}, {"q": "最近ちょっと疲れています。今一番したいのは？", "choices": ["何も予定を入れず自分の巣で休む", "軽く片付けて気持ちをリセットする", "気分転換に普段と違う場所へ行く", "誰かと話して気分を変える"], "scores": [["lodge", 3], ["builder", 3], ["explore", 3], ["social", 3]]}, {"q": "道端で面白そうなものを見つけました。", "choices": ["近づいて触ったり動かしたりする", "しばらく観察して見極める", "今後使えそうなら持ち帰りたい", "誰かにも教えたくなる"], "scores": [["gnaw", 3], ["observe", 3], ["cache", 3], ["social", 3]]}, {"q": "「いつか必要になりそう」と思うものがあります。", "choices": ["必要になったときに探せばいい", "今のうちに確保しておくと安心", "本当に必要かしばらく様子を見る", "誰かと共有できるなら一緒に用意したい"], "scores": [["lodge", 3], ["cache", 3], ["observe", 3], ["social", 3]]}, {"q": "休日に一番うれしい過ごし方は？", "choices": ["家や作業環境を少し良くする", "新しい場所や店へ行ってみる", "お気に入りの場所でゆっくり過ごす", "好きな人や友達と一緒に過ごす"], "scores": [["builder", 3], ["explore", 3], ["lodge", 3], ["social", 3]]}, {"q": "今の自分に一番近いのは？", "choices": ["何かを整えたい", "何かを試したい", "何かをとっておきたい", "何かをじっくり見たい", "今日は特に何もしたくない"], "scores": [["builder", 3], ["gnaw", 3], ["cache", 3], ["observe", 3], ["lodge", 3]]}],types=[{"id": "builder", "emoji": "🏗️", "name": "巣作り・メンテビーバー", "desc": "身の回りの環境を、自分が過ごしやすいように整えるビーバー。"}, {"id": "gnaw", "emoji": "🦷", "name": "齧りたがりビーバー", "desc": "気になったものは、まず触って試してみたいビーバー。"}, {"id": "cache", "emoji": "📦", "name": "ためこみビーバー", "desc": "「いつか役立つかも」と、資源やお気に入りを手元に置いておきたいビーバー。"}, {"id": "groom", "emoji": "🧴", "name": "お手入れビーバー", "desc": "自分や持ち物をきれいに整えて、快適な状態を保ちたいビーバー。"}, {"id": "observe", "emoji": "👀", "name": "見張りビーバー", "desc": "周囲の変化や小さな違いに気づき、まず様子を見たいビーバー。"}, {"id": "explore", "emoji": "🌊", "name": "水辺探検ビーバー", "desc": "いつもと違う場所や体験に出会いたいビーバー。"}, {"id": "social", "emoji": "👥", "name": "なかよしビーバー", "desc": "誰かと一緒に過ごしたり、面白いものを共有したりしたいビーバー。"}, {"id": "lodge", "emoji": "🏠", "name": "巣ごもりビーバー", "desc": "安心できる巣に戻って、自分のペースで過ごしたいビーバー。"}];let n=0,answers=[];
+function startQuiz(){document.getElementById('start').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');showQ()}
+function showQ(){let x=qs[n];document.getElementById('counter').textContent=(n+1)+' / '+qs.length;document.getElementById('bar').style.width=(n/qs.length*100)+'%';document.getElementById('question').textContent=x.q;let box=document.getElementById('choices');box.innerHTML='';x.choices.forEach((v,i)=>{let b=document.createElement('button');b.textContent=String.fromCharCode(65+i)+'．'+v;b.onclick=()=>pick(i);box.appendChild(b)})}
+function pick(i){answers.push([n,i]);n++;if(n<qs.length)showQ();else finish()}
+function finish(){let s={};types.forEach(t=>s[t.id]=0);answers.forEach(([qi,ci])=>{const score=qs[qi].scores[ci];const id=score[0],points=Number(score[1]);s[id]+=points;});let total=Object.values(s).reduce((a,b)=>a+b,0);let r=types.map(t=>({...t,p:s[t.id]/total*100})).sort((a,b)=>b.p-a.p);let base=r.map(x=>Math.floor(x.p)),rem=100-base.reduce((a,b)=>a+b,0);for(let i=0;i<rem;i++)base[i]++;let box=document.getElementById('bars');box.innerHTML='';r.forEach((t,i)=>{let d=document.createElement('div');d.className='type';d.innerHTML='<div class="lab"><span>'+t.emoji+' '+t.name+'</span><span>'+base[i]+'%</span></div><div class="track"><div class="fill" style="width:'+t.p+'%"></div></div>';box.appendChild(d)});document.getElementById('desc').innerHTML='<b>'+r[0].emoji+' '+r[0].name+'</b><br>'+r[0].desc+'<br><br><b>'+r[1].emoji+' '+r[1].name+'</b><br>'+r[1].desc;window.shareText='🦫 今日のあなたはどんなビーバー？\n'+r.slice(0,4).map((t,i)=>t.emoji+' '+t.name+' '+base[i]+'%').join('\n')+'\n\n#今日のビーバー';document.getElementById('quiz').classList.add('hidden');document.getElementById('result').classList.remove('hidden')}
+async function copyResult(){
+  const text=(window.shareText||'')+'\\n'+location.href;
+  try{
+    await navigator.clipboard.writeText(text);
+    alert('結果をコピーしました。');
+  }catch(e){
+    const ta=document.createElement('textarea');
+    ta.value=text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+    alert('結果をコピーしました。');
+  }
 }
-function answer(i){
- answers.push([questions[idx].id,i]);
- if(idx<questions.length-1){idx++;showQuestion()}else{showResult();}
+function shareX(){
+  const text=encodeURIComponent(window.shareText||'🦫 今日のあなたはどんなビーバー？ #今日のビーバー');
+  const url='https://x.com/intent/post?text='+text+'&url='+encodeURIComponent(location.href);
+  const w=window.open(url,'_blank');
+  if(!w) location.href=url;
 }
-function showResult(){
- const totals={}; Object.keys(types).forEach(k=>totals[k]=0);
- answers.forEach(([qid,i])=>scoreMap[qid][i].forEach(([code,score])=>totals[code]+=score));
- const sum=Object.values(totals).reduce((a,b)=>a+b,0);
- const ranked=Object.entries(totals).sort((a,b)=>b[1]-a[1]);
- const rounded=ranked.map(([k,v])=>[k,v/sum*100]);
- let ints=rounded.map(x=>Math.floor(x[1])); let remain=100-ints.reduce((a,b)=>a+b,0);
- rounded.forEach((x,i)=>ints[i]+=i<remain?1:0);
- const bars=document.getElementById('bars');bars.innerHTML='';
- rounded.forEach(([k,v],i)=>{const row=document.createElement('div');row.className='row';row.innerHTML=`<div class="label"><span>${types[k].name}</span><span>${ints[i]}%</span></div><div class="track"><div class="fill" style="width:${v}%"></div></div>`;bars.appendChild(row);});
- const top1=ranked[0][0],top2=ranked[1][0];
- document.getElementById('summary').innerHTML=`<strong>特に強いのは「${types[top1].name}」と「${types[top2].name}」。</strong><br>${types[top1].desc} ${types[top2].desc}`;
- document.getElementById('quiz').classList.add('hidden');document.getElementById('result').classList.remove('hidden');
-}
-</script>
-</body>
-</html>
+</script></body></html>
